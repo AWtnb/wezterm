@@ -27,7 +27,7 @@ config.cursor_blink_ease_in = "Constant"
 config.cursor_blink_ease_out = "Constant"
 
 -- https://wezfurlong.org/wezterm/colorschemes/index.html
-config.color_scheme = "Tango (base16)"
+config.color_scheme = "Andromeda"
 
 
 config.inactive_pane_hsb = {
