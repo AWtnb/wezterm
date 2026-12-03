@@ -29,6 +29,7 @@ config.cursor_blink_ease_out = "Constant"
 -- https://wezfurlong.org/wezterm/colorschemes/index.html
 config.color_scheme = "Andromeda"
 
+config.window_decorations = "RESIZE"
 
 config.inactive_pane_hsb = {
     saturation = 0.2,
@@ -185,6 +186,19 @@ wezterm.on("gui-startup", function(cmd)
     window:gui_window():maximize()
     wezterm.sleep_ms(500)
     pane:send_text("nu --experimental-options=native-clip")
+end)
+
+wezterm.on('window-focus-changed', function(window, pane)
+    local overrides = window:get_config_overrides() or {}
+    if window:is_focused() then
+        overrides.colors = nil
+    else
+        overrides.colors = {
+            foreground = '#666666',
+            background = '#14161b',
+        }
+    end
+    window:set_config_overrides(overrides)
 end)
 
 return config
