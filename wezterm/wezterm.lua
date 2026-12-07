@@ -71,7 +71,7 @@ config.keys = { {
         CopyTo = "Clipboard"
     }
 }, {
-    key = "Space",
+    key = "s",
     mods = "LEADER",
     action = act.QuickSelect
 }, {
