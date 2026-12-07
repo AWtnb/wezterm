@@ -192,15 +192,7 @@ local mux = wezterm.mux
 wezterm.on("gui-startup", function(cmd)
     local _, pane, window = mux.spawn_window(cmd or {})
     window:gui_window():maximize()
-    wezterm.sleep_ms(500)
     pane:send_text("pwsh")
-
-    local right_pane = pane:split({
-        direction = "Right",
-        args = { "pwsh.exe" },
-    })
-
-    pane:activate()
 end)
 
 wezterm.on('window-focus-changed', function(window, pane)
