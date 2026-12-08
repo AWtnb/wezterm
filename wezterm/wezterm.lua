@@ -51,12 +51,12 @@ config.leader = { key = "Space", mods = "CTRL", timeout_milliseconds = 2000 }
 
 -- https://wezterm.org/config/lua/keyassignment/index.html#available-key-assignments
 config.keys = { {
-    key = "h",
-    mods = "ALT",
+    key = "[",
+    mods = "LEADER",
     action = act.AdjustPaneSize { "Left", 5 },
 }, {
-    key = "l",
-    mods = "ALT",
+    key = "]",
+    mods = "LEADER",
     action = act.AdjustPaneSize { "Right", 5 },
 }, {
     key = "v",
