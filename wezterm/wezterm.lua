@@ -196,17 +196,4 @@ wezterm.on("gui-startup", function(cmd)
     pane:send_text("pwsh")
 end)
 
-wezterm.on('window-focus-changed', function(window, pane)
-    local overrides = window:get_config_overrides() or {}
-    if window:is_focused() then
-        overrides.colors = nil
-    else
-        overrides.colors = {
-            foreground = '#666666',
-            background = '#14161b',
-        }
-    end
-    window:set_config_overrides(overrides)
-end)
-
 return config
